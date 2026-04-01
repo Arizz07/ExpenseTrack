@@ -23,7 +23,7 @@ export default function App() {
   useEffect(() => {
     const getTransactions = async () => {
       try {
-        const API_URL = import.meta.env.API_URL || "http://localhost:3000";
+        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
         const res = await axios.get(`${API_URL}/transactions`);
         console.log(res.data);
         setTransactions(res.data);
@@ -45,7 +45,7 @@ export default function App() {
       }
       const numericAmount = parseFloat(form.amount);
       const finalAmount = form.category === 'Expense' ? -Math.abs(numericAmount) : Math.abs(numericAmount);
-      const API_URL = import.meta.env.API_URL || "http://localhost:3000";
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const res = await axios.post(`${API_URL}/transactions`, {
         title: form.title,
         amount: finalAmount,
@@ -70,7 +70,7 @@ export default function App() {
 
   const handleDelete = async (id) => {
     try {
-      const API_URL = import.meta.env.API_URL || "http://localhost:3000";
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const res = await axios.delete(`${API_URL}/transactions/${id}`);
       console.log(res.data)
       setTransactions(transactions.filter((item) => item._id !== id));
